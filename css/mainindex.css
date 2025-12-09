@@ -1,0 +1,218 @@
+:root {
+  --bg: #0a0f1f;
+  --card-bg: rgba(10, 15, 31, 0.78);
+  --text-main: #e4f1ff;
+  --text-muted: #7ab4ff;
+  --primary: #00eaff;
+  --primary-hover: #00b5cc;
+  --border: rgba(0, 255, 255, 0.25);
+  --radius: 14px;
+  --transition: 0.25s ease;
+  --neon-shadow: 0 0 12px #00eaff, 0 0 22px #00eaff;
+}
+
+/* GLOBAL */
+body {
+  font-family: 'Orbitron', 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #050810, #0d001a 40%, #001b29 100%);
+  color: var(--text-main);
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* ---------------------------------------------------
+   CYBERPUNK NEON NAVBAR
+--------------------------------------------------- */
+.navbar {
+  background: rgba(0, 0, 0, 0.55) !important;
+  border-bottom: 1px solid var(--primary);
+  box-shadow: 0 0 12px rgba(0, 255, 255, 0.4);
+  backdrop-filter: blur(6px);
+}
+
+.navbar-brand {
+  color: var(--primary) !important;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-shadow: var(--neon-shadow);
+}
+
+/* ---------------------------------------------------
+   HERO SECTION (Cyberpunk City Background)
+--------------------------------------------------- */
+.hero {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  background: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d') center/cover no-repeat;
+
+  position: relative;
+  overflow: hidden;
+  padding: 4rem 1rem;
+}
+
+/* Holographic scan-glow overlay */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+      135deg,
+      rgba(0, 255, 255, 0.15),
+      rgba(255, 0, 255, 0.15)
+  );
+  mix-blend-mode: screen;
+}
+
+/* ---------------------------------------------------
+   GLASS-NEON HERO CONTENT CARD
+--------------------------------------------------- */
+.hero-content {
+  position: relative;
+  z-index: 2;
+
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--primary);
+  padding: 2rem;
+  max-width: 650px;
+  width: 100%;
+
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.2),
+              0 0 35px rgba(255, 0, 255, 0.15);
+
+  animation: fadeIn 0.6s ease, neonGlow 2.4s infinite alternate;
+}
+
+@keyframes neonGlow {
+  0% { box-shadow: 0 0 15px #00eaff55; }
+  100% { box-shadow: 0 0 28px #ff00ff55; }
+}
+
+.hero-content h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-shadow: 0 0 12px #00eaff;
+}
+
+.hero-content p {
+  margin: 18px 0 28px;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+/* ---------------------------------------------------
+   NEON BUTTONS
+--------------------------------------------------- */
+
+.btn {
+  border-radius: var(--radius);
+  transition: var(--transition);
+  padding: 0.65rem 1.4rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn-primary {
+  background: var(--primary);
+  border: none;
+  color: #000;
+  box-shadow: var(--neon-shadow);
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+  box-shadow: 0 0 18px #00eaff;
+}
+
+.btn-outline-primary {
+  border: 1px solid var(--primary);
+  background: transparent;
+  color: var(--primary);
+  box-shadow: 0 0 8px #00eaff55;
+}
+
+.btn-outline-primary:hover {
+  background: var(--primary);
+  color: #000;
+  box-shadow: var(--neon-shadow);
+}
+
+/* ---------------------------------------------------
+   FOOTER
+--------------------------------------------------- */
+footer {
+  text-align: center;
+  padding: 12px 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--primary);
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+}
+
+.foot {
+  color: var(--primary);
+  font-weight: 600;
+  text-shadow: var(--neon-shadow);
+}
+
+.foot:hover {
+  text-decoration: underline;
+}
+
+/* ---------------------------------------------------
+   CYBERPUNK TEXT ANIMATION (Glitch Fade)
+--------------------------------------------------- */
+p span {
+  opacity: 0;
+  display: inline-block;
+  animation: fadeChar 1.5s ease-in-out infinite, glitch 1.2s infinite;
+}
+
+@keyframes fadeChar {
+  0% { opacity: 0; transform: translateY(6px); }
+  50% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-6px); }
+}
+
+@keyframes glitch {
+  0% { text-shadow: 0 0 4px #00eaff; }
+  50% { text-shadow: 2px -2px 6px #ff00ff; }
+  100% { text-shadow: -2px 2px 6px #00eaff; }
+}
+
+/* ---------------------------------------------------
+   GENERAL FADE-IN
+--------------------------------------------------- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------------------------------------------------
+   RESPONSIVE
+--------------------------------------------------- */
+@media (max-width: 992px) {
+  .hero-content h1 { font-size: 1.9rem; }
+}
+
+@media (max-width: 576px) {
+  .hero-content { padding: 1.4rem; }
+  .hero-content h1 { font-size: 1.6rem; }
+  .hero-content p { font-size: 0.95rem; }
+  .btn-lg {
+      padding: 0.55rem 1.1rem;
+      font-size: 1rem;
+  }
+}

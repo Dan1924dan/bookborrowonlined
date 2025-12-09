@@ -1,0 +1,359 @@
+/* ============================================================
+   CYBERPUNK UI THEME — FULL CLEAN VERSION (NO RAIN, CENTERED)
+============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap');
+
+:root {
+    --bg: #05070f;
+    --panel: rgba(10, 20, 40, 0.75);
+    --border: #00eaff;
+    --neon: #00eaff;
+    --magenta: #ff00ff;
+    --text: #dff9ff;
+    --text-muted: #88c4d9;
+    --radius: 14px;
+    --shadow-neon: 0 0 14px #00eaff, 0 0 28px #00eaff;
+    --shadow-magenta: 0 0 18px #ff00ff;
+}
+
+/* ============================================================
+   GLOBAL CENTER LAYOUT
+============================================================ */
+
+body {
+    margin: 0;
+    padding: 20px;
+
+    background: radial-gradient(circle at top, #0b1326, #000000);
+    font-family: "Orbitron", sans-serif;
+    color: var(--text);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+
+    overflow-x: hidden;
+}
+
+/* Remove ALL JP rain & matrix effects */
+.jp-rain, .jp-column, .jp-matrix {
+    display: none !important;
+}
+
+/* Box sizing fix */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   MAIN CYBERPUNK CONTAINER
+============================================================ */
+
+.container-box {
+    width: 100%;
+    max-width: 480px;
+
+    background: var(--panel);
+    backdrop-filter: blur(14px);
+
+    padding: 32px;
+    text-align: center;
+
+    border-radius: var(--radius);
+    border: 1px solid var(--neon);
+
+    box-shadow:
+        0 0 20px rgba(0, 238, 255, 0.25),
+        0 0 40px rgba(255, 0, 255, 0.15);
+
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* LOGO */
+.container-box img {
+    width: 160px;
+    display: block;
+    margin: 0 auto 14px auto;
+    filter: drop-shadow(0 0 16px var(--neon));
+}
+
+/* HEADINGS */
+h2 {
+    margin-top: 12px;
+    color: var(--neon);
+    font-weight: 700;
+    text-shadow: var(--shadow-neon);
+}
+
+h3 {
+    margin-top: 6px;
+    margin-bottom: 20px;
+    color: var(--text-muted);
+}
+
+
+/* ============================================================
+   FORM FIELDS (NEON UNIFIED)
+============================================================ */
+
+.form-row {
+    width: 100%;
+    text-align: left;
+    margin-bottom: 14px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--neon);
+}
+
+/* INPUTS + SELECT */
+.container-box input[type="text"],
+.container-box input[type="number"],
+.container-box input[type="file"],
+.container-box select {
+    width: 100%;
+    height: 48px;
+    padding: 12px;
+
+    background: rgba(0, 20, 40, 0.55);
+    border-radius: 8px;
+
+    border: 1px solid var(--neon);
+    color: var(--text);
+    font-size: 15px;
+    font-family: "Roboto", sans-serif;
+
+    transition: 0.25s ease;
+}
+
+/* File input auto height */
+.container-box input[type="file"] {
+    height: auto;
+    padding: 10px;
+}
+
+/* Focused Inputs */
+.container-box input:focus,
+.container-box select:focus {
+    background: rgba(0, 20, 60, 0.8);
+    border-color: var(--magenta);
+    box-shadow: var(--shadow-magenta);
+    outline: none;
+}
+
+.container-box input::placeholder {
+    color: var(--text-muted);
+}
+
+/* CUSTOM CYBERPUNK SELECT ARROW */
+.container-box select {
+    appearance: none;
+
+    background-image:
+        linear-gradient(45deg, transparent 50%, var(--neon) 50%),
+        linear-gradient(135deg, var(--neon) 50%, transparent 50%);
+    background-position:
+        calc(100% - 20px) calc(50% - 4px),
+        calc(100% - 14px) calc(50% + 4px);
+    background-size: 6px 6px;
+    background-repeat: no-repeat;
+
+    padding-right: 40px;
+}
+
+/* PREVIEW IMAGE */
+.preview {
+    max-width: 140px;
+    max-height: 160px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid var(--neon);
+    margin-top: 10px;
+    margin-bottom: 14px;
+    box-shadow: 0 0 12px var(--neon);
+}
+
+
+/* ============================================================
+   BUTTONS (NEON)
+============================================================ */
+
+.btn-add {
+    width: 100%;
+    padding: 14px;
+
+    background: var(--neon);
+    border: none;
+    border-radius: 8px;
+
+    color: #000;
+    font-size: 16px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+    box-shadow: var(--shadow-neon);
+}
+
+.btn-add:hover {
+    background: var(--magenta);
+    box-shadow: var(--shadow-magenta);
+}
+
+/* LOGOUT */
+.btn-logout {
+    width: 100%;
+    padding: 14px;
+
+    background: #ff0033;
+    border: none;
+    border-radius: 8px;
+
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+
+    margin-top: 22px;
+    cursor: pointer;
+    transition: 0.2s ease;
+
+    box-shadow: 0 0 14px #ff0033;
+}
+
+.btn-logout:hover {
+    background: #ff0055;
+    box-shadow: 0 0 18px #ff0055;
+}
+
+/* Dashboard link */
+.dashboard-link {
+    display: block;
+    margin-top: 12px;
+    font-size: 14px;
+    color: var(--neon);
+    text-decoration: none;
+}
+.dashboard-link:hover {
+    text-shadow: var(--shadow-neon);
+}
+
+/* ============================================================
+   DROP AREA (Neon Scanner Box)
+============================================================ */
+
+.drop-area {
+    border: 2px dashed var(--neon);
+    background: rgba(0, 10, 20, 0.45);
+    padding: 24px;
+
+    border-radius: 10px;
+    transition: 0.25s ease;
+
+    min-height: 120px;
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    justify-content: center;
+}
+
+.drop-area.dragover {
+    border-color: var(--magenta);
+    box-shadow: var(--shadow-magenta);
+}
+
+/* ============================================================
+   CATEGORY CARDS (Neon)
+============================================================ */
+
+.cards-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.category-card {
+    width: 100%;
+    max-width: 260px;
+
+    padding: 18px;
+    background: rgba(5, 10, 25, 0.75);
+    border-radius: 12px;
+    border: 1px solid var(--neon);
+
+    text-align: center;
+
+    transition: 0.25s ease;
+    box-shadow: 0 0 14px rgba(0, 238, 255, 0.2);
+}
+
+.category-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-neon), 0 0 18px var(--magenta);
+}
+
+/* ============================================================
+   TABLE (Neon Headers)
+============================================================ */
+
+.table th {
+    background: #00111a;
+    color: var(--neon);
+    text-shadow: var(--shadow-neon);
+}
+
+.table td,
+.table th {
+    border-bottom: 1px solid rgba(0, 238, 255, 0.25);
+    padding: 10px 12px;
+    white-space: nowrap;
+}
+
+/* ============================================================
+   MODALS (Hologram Windows)
+============================================================ */
+
+.modal-content {
+    background: rgba(10, 20, 40, 0.85);
+    border: 1px solid var(--neon);
+    border-radius: 14px;
+    box-shadow: 0 0 25px var(--neon);
+}
+
+/* ============================================================
+   LOADER (Neon Rotating Disk)
+============================================================ */
+
+.loader-overlay {
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(6px);
+}
+
+.loader {
+    width: 65px;
+    height: 65px;
+    border: 4px solid var(--neon);
+    border-radius: 50%;
+    animation: spin 1s infinite linear;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ============================================================
+   ANIMATIONS
+============================================================ */
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}

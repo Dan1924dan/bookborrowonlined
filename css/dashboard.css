@@ -1,0 +1,254 @@
+/* 🌌 Futuristic Neon Glass UI */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+:root {
+  --bg-dark: #0d0f1a;
+  --glass-bg: rgba(30, 32, 50, 0.6);
+  --accent: #00e0ff;
+  --accent-hover: #00b4d8;
+  --text: #eaeaea;
+  --text-muted: #a7a7b3;
+  --danger: #ff4c4c;
+  --danger-hover: #d63b3b;
+  --border-glow: rgba(0, 224, 255, 0.3);
+  --radius: 14px;
+  --transition: 0.3s ease;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at 20% 30%, #111322, #080912);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 30px;
+  height: 100vh;
+  text-align: center;
+  backdrop-filter: blur(12px);
+}
+
+/* Container */
+.container {
+  background: var(--glass-bg);
+  padding: 30px;
+  border-radius: var(--radius);
+  box-shadow: 0 0 25px rgba(0, 224, 255, 0.1);
+  border: 1px solid var(--border-glow);
+  width: 90%;
+  max-width: 800px;
+  backdrop-filter: blur(15px);
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Headings */
+h2, h3 {
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: var(--accent);
+  font-size: 1.8rem;
+  letter-spacing: 1px;
+  text-shadow: 0 0 10px rgba(0, 224, 255, 0.4);
+}
+
+/* Inputs and Buttons */
+input, button {
+  font-family: 'Poppins', sans-serif;
+  margin: 10px 0;
+  width: 95%;
+  padding: 12px 14px;
+  font-size: 16px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  transition: var(--transition);
+}
+
+input:focus {
+  border-color: var(--accent);
+  background-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 10px rgba(0, 224, 255, 0.3);
+  outline: none;
+}
+
+/* Buttons */
+.btn-custom {
+  background-color: var(--accent);
+  color: #000;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 0 15px rgba(0, 224, 255, 0.3);
+  transition: var(--transition);
+}
+
+.btn-custom:hover {
+  background-color: var(--accent-hover);
+  box-shadow: 0 0 25px rgba(0, 224, 255, 0.5);
+  transform: scale(1.03);
+}
+
+/* Table */
+table {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+  background-color: rgba(255, 255, 255, 0.03);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+th, td {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 12px;
+  text-align: center;
+  color: var(--text);
+}
+
+th {
+  background-color: rgba(0, 224, 255, 0.1);
+  font-weight: 600;
+  color: var(--accent);
+  text-shadow: 0 0 5px rgba(0, 224, 255, 0.4);
+}
+
+/* Links */
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+a:hover {
+  color: var(--accent-hover);
+  text-shadow: 0 0 8px rgba(0, 224, 255, 0.4);
+}
+
+/* Logout Button */
+.logout-btn {
+  background-color: var(--danger);
+  color: white;
+  font-weight: bold;
+  padding: 12px;
+  border-radius: var(--radius);
+  border: none;
+  cursor: pointer;
+  margin-top: 60px;
+  width: 100%;
+  transition: var(--transition);
+  box-shadow: 0 0 15px rgba(255, 76, 76, 0.2);
+}
+
+.logout-btn:hover {
+  background-color: var(--danger-hover);
+  box-shadow: 0 0 25px rgba(255, 76, 76, 0.4);
+}
+
+/* Scanner Container */
+#scanner-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+#qr-reader {
+  width: 300px;
+  height: 300px;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  background-color: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 0 15px rgba(0, 224, 255, 0.3);
+}
+
+/* Search + Reset Buttons */
+.search-box {
+  padding: 10px;
+  width: 250px;
+  font-size: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius);
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  transition: var(--transition);
+}
+
+.search-box:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 8px rgba(0, 224, 255, 0.3);
+  outline: none;
+}
+
+.search-btn, .reset-btn {
+  padding: 10px 14px;
+  font-size: 16px;
+  border: none;
+  border-radius: var(--radius);
+  background-color: var(--accent);
+  color: #000;
+  cursor: pointer;
+  margin-left: 5px;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.search-btn:hover {
+  background-color: var(--accent-hover);
+  box-shadow: 0 0 20px rgba(0, 224, 255, 0.4);
+}
+
+.reset-btn {
+  background-color: #6c757d;
+  color: white;
+}
+
+.reset-btn:hover {
+  background-color: #5a6268;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+
+
+/* Apply same design to all input fields */
+.input-field,
+input[type="text"],
+input[type="number"],
+select {
+    width: 95%;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    font-size: 16px;
+    border: 2px solid #ccc;
+    border-radius: 6px;
+    background-color: #fff;
+    color: #333;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+/* Hover and focus styles */
+.input-field:focus,
+input[type="text"]:focus,
+input[type="number"]:focus,
+select:focus {
+    border-color: #007bff; /* Make border blue when selected */
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.4);
+}
+
+/* Make dropdown arrow nicer */
+select {
+    appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg fill='gray' height='20' width='30' viewBox='0 0 20 20'><polygon points='0,0 20,0 10,10'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 14px;
+    width: 95%;
+}

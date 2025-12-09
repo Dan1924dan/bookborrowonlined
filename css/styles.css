@@ -1,0 +1,234 @@
+/* ============================================================
+   CYBERPUNK UI THEME — CLEAN, CENTERED, NO RAIN EFFECTS
+============================================================ */
+
+/* IMPORTS */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap');
+
+/* ROOT VARIABLES */
+:root {
+    --bg: #05070f;
+    --panel: rgba(10, 20, 40, 0.65);
+    --panel-border: #00eaff;
+
+    --text-main: #dff9ff;
+    --text-muted: #7fdfff;
+
+    --neon: #00eaff;
+    --magenta: #ff00ff;
+    --radius: 14px;
+
+    --shadow-neon: 0 0 14px #00eaff, 0 0 28px #00eaff;
+    --shadow-magenta: 0 0 18px #ff00ff;
+}
+
+/* ============================================================
+   GLOBAL CENTER LAYOUT
+============================================================ */
+
+body {
+    margin: 0;
+    padding: 0;
+
+    height: 100vh;
+    width: 100vw;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: radial-gradient(circle at top, #081020, #000000);
+    font-family: "Orbitron", sans-serif;
+    color: var(--text-main);
+
+    overflow-x: hidden;
+}
+
+/* Remove unwanted global background images & animations */
+.jp-matrix,
+.jp-rain,
+.jp-column {
+    display: none !important;
+}
+
+/* ============================================================
+   MAIN CONTAINER (Centered Cyberpunk Hologram Box)
+============================================================ */
+
+.container-box,
+.form-container,
+#dashboard {
+    width: 100%;
+    max-width: 450px;
+
+    padding: 32px;
+    border-radius: var(--radius);
+
+    background: var(--panel);
+    backdrop-filter: blur(12px);
+
+    border: 1px solid var(--neon);
+    box-shadow: 0 0 22px rgba(0, 238, 255, 0.25);
+
+    animation: fadeIn 0.4s ease;
+    text-align: center;
+}
+
+/* Logo */
+.container-box img {
+    width: 150px;
+    margin: 0 auto 16px auto;
+    display: block;
+    filter: drop-shadow(0 0 10px var(--neon));
+}
+
+/* Headings */
+h2, h3 {
+    color: var(--neon);
+    text-shadow: 0 0 12px var(--neon);
+    margin-bottom: 12px;
+}
+
+/* ============================================================
+   INPUTS (Neon)
+============================================================ */
+
+input,
+select {
+    width: 94%;
+    height: 48px;
+    padding: 12px;
+    margin: 12px 0;
+
+    background: rgba(0, 20, 40, 0.55);
+    border: 1px solid var(--neon);
+    border-radius: 8px;
+
+    color: var(--text-main);
+    font-size: 15px;
+    font-family: "Roboto", sans-serif;
+
+    transition: 0.25s ease;
+}
+
+input:focus, select:focus {
+    border-color: var(--magenta);
+    box-shadow: var(--shadow-magenta);
+    background: rgba(0, 20, 40, 0.75);
+}
+
+input::placeholder {
+    color: var(--text-muted);
+}
+
+/* Label */
+label {
+    color: var(--neon);
+    font-size: 14px;
+    text-align: left;
+    display: block;
+    margin-bottom: 6px;
+}
+
+/* Preview Image */
+.preview {
+    max-width: 140px;
+    border: 1px solid var(--neon);
+    border-radius: 6px;
+    margin-top: 10px;
+    box-shadow: 0 0 12px var(--neon);
+}
+
+/* ============================================================
+   BUTTONS (Neon)
+============================================================ */
+
+button,
+.btn-add,
+.btn-logout {
+    width: 100%;
+    padding: 14px;
+
+    background: var(--neon);
+    color: #000;
+    border: none;
+
+    border-radius: 10px;
+    font-family: "Orbitron", sans-serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: 0.25s ease;
+    box-shadow: var(--shadow-neon);
+}
+
+button:hover,
+.btn-add:hover {
+    background: var(--magenta);
+    box-shadow: var(--shadow-magenta);
+}
+
+/* Logout Button */
+.btn-logout {
+    background: #ff0033;
+    box-shadow: 0 0 14px #ff0033;
+}
+.btn-logout:hover {
+    background: #ff0055;
+}
+
+/* Links */
+a {
+    margin-top: 10px;
+    display: inline-block;
+    color: var(--neon);
+    text-decoration: none;
+}
+a:hover {
+    text-shadow: var(--shadow-neon);
+}
+
+
+/* ============================================================
+   DROP AREA (Centered, Clean, Cyberpunk)
+============================================================ */
+
+.drop-area {
+    border: 2px dashed var(--neon);
+    padding: 22px;
+    border-radius: 10px;
+
+    background: rgba(0, 10, 20, 0.45);
+    transition: 0.25s ease;
+
+    text-align: center;
+    margin-top: 12px;
+}
+
+.drop-area.dragover {
+    border-color: var(--magenta);
+    box-shadow: var(--shadow-magenta);
+}
+
+
+/* ============================================================
+   MODALS (Clean Cyberpunk)
+============================================================ */
+
+.modal-content {
+    background: rgba(10, 20, 40, 0.9);
+    border: 1px solid var(--neon);
+    box-shadow: 0 0 22px var(--neon);
+    border-radius: 14px;
+}
+
+
+/* ============================================================
+   ANIMATIONS
+============================================================ */
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
